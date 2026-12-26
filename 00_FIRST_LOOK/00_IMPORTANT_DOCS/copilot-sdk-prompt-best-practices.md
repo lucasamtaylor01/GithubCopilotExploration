@@ -1,6 +1,7 @@
 # Writing Prompts with the GitHub Copilot SDK — Best Practices
 
-A study guide based on the `first_agent.py` example from the course.
+A study guide based on the
+[`agent_test.py`](../02_AGENTIC_PROMPT_PATTERNS/agent_test.py) example.
 
 ---
 

@@ -5,7 +5,7 @@ This directory contains Python examples demonstrating how to use the GitHub Copi
 ## 🚀 Quick Start
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python first_agent.py
 ```
 
@@ -23,12 +23,15 @@ python first_agent.py
 
 ## Setup
 
-1. Install dependencies:
+1. From this directory, install the Python dependency:
    ```bash
-   pip install -r requirements.txt
+   python -m pip install -r requirements.txt
    ```
 
-2. Set up your Copilot SDK environment (authentication required)
+2. Authenticate the GitHub Copilot CLI:
+   ```bash
+   copilot login
+   ```
 
 ## Running Examples
 
@@ -48,6 +51,9 @@ python 101_examples/partial_example.py
 
 ## Key Concepts
 
-- **async/await**: Demonstrates coroutines and event loop usage
-- **Event Handling**: Shows how to handle Copilot service events
-- **Session Management**: Creates and manages Copilot client sessions
+- **async/await**: demonstrates coroutines and event loop usage
+- **Event handling**: reacts to assistant and idle events
+- **Session management**: creates and cleans up a Copilot client session
+
+The main example requires network access and Copilot authentication. The files
+in `101_examples/` use only the Python standard library and can run offline.

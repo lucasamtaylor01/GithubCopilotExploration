@@ -73,31 +73,28 @@ async def main():
     client = CopilotClient()
     await client.start()
 
-    # This is where the hooks get plugged in.
-    session = await client.create_session(
-        on_permission_request=PermissionHandler.approve_all,
-        hooks={
-            "on_session_start": on_session_start,
-            "on_pre_tool_use": on_pre_tool_use,
-            "on_post_tool_use": on_post_tool_use,
-        },
-    )
+    try:
+        # This is where the hooks get plugged in.
+        session = await client.create_session(
+            on_permission_request=PermissionHandler.approve_all,
+            hooks={
+                "on_session_start": on_session_start,
+                "on_pre_tool_use": on_pre_tool_use,
+                "on_post_tool_use": on_post_tool_use,
+            },
+        )
 
-    log("APP", "sending prompt...")
-    response = await session.send_and_wait(
-        {
-            "prompt": (
-                "List the files in the current folder, read hooks_demo.py, "
-                "then create a file called notes.txt with a one-line summary."
-            )
-        }
-    )
+        log("APP", "sending prompt...")
+        response = await session.send_and_wait(
+            "List the files in the current folder, read hooks_demo.py, "
+            "then create a file called notes.txt with a one-line summary."
+        )
 
-    # The agent should report that creating notes.txt was blocked.
-    log("APP", "final answer:")
-    print(response.data.content if response else "(no response)")
-
-    await client.stop()
+        # The agent should report that creating notes.txt was blocked.
+        log("APP", "final answer:")
+        print(response.data.content if response else "(no response)")
+    finally:
+        await client.stop()
 
 
 if __name__ == "__main__":
