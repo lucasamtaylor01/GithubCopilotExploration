@@ -1,10 +1,13 @@
-# GitHub Copilot SDK Tests
+# GitHub Copilot Exploration 🤖
 
+## 📝 Description
 Small, runnable examples for learning the GitHub Copilot SDK with Python and
 TypeScript. Each step builds on the previous one: start with the basic client,
 then study prompt contracts and finally explore hooks.
 
-## Prerequisites
+## ⚙️ Installation
+
+### Prerequisites
 
 - Python 3.11 or newer
 - Node.js 20.19+ (or 22.12+) for the TypeScript example
@@ -13,9 +16,14 @@ then study prompt contracts and finally explore hooks.
 The SDK examples call Copilot and therefore require an authenticated Copilot
 account. The educational Python scripts in `101_examples/` do not.
 
-## Python environment
+### Python environment
 
-Create the virtual environment from the repository root.
+Clone the repository and create the virtual environment from its root.
+
+```bash
+git clone https://github.com/lucasamtaylor01/GithubCopilotExploration.git
+cd GithubCopilotExploration
+```
 
 **Linux or macOS**
 ```bash
@@ -31,7 +39,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-## Learning path
+## 🧭 Learning path
 
 1. Read the [prompt-writing guide](00_FIRST_LOOK/00_IMPORTANT_DOCS/copilot-sdk-prompt-best-practices.md).
 2. Run the [basic Python and TypeScript examples](00_FIRST_LOOK/01_FIRST_TEST/README.md).
@@ -39,7 +47,7 @@ python -m pip install -r requirements.txt
 4. Use the [environment and setup guide](00_FIRST_LOOK/03_SETTING_UP_THE_COPILOT_SDK_ENVIRONMENT/README.md)
    to review the required tools and authentication.
 
-## Repository structure
+## 📁 Repository structure
 
 ```text
 00_FIRST_LOOK/
